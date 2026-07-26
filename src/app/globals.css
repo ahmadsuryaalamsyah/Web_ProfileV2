@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:ital,wght@0,300;0,400;0,700;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 44 100% 97%;
+    --foreground: 0 0% 10%;
+  }
+
+  .dark {
+    --background: 0 0% 10%;
+    --foreground: 44 100% 97%;
+  }
+
+  * {
+    @apply border-comic-dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-comic-bg dark:bg-comic-dark text-comic-dark dark:text-white font-body antialiased;
+    cursor: default;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-comic-bg dark:bg-comic-dark;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-comic-dark/30 dark:bg-white/30 rounded-full;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-comic-dark/50 dark:bg-white/50;
+  }
+
+  /* Selection */
+  ::selection {
+    @apply bg-comic-primary text-comic-dark;
+  }
+
+  /* Focus visible */
+  :focus-visible {
+    @apply outline-2 outline-comic-primary outline-offset-2;
+  }
+}
+
+@layer components {
+  /* Comic panel border */
+  .comic-panel {
+    @apply border-3 border-comic-dark rounded-comic-lg shadow-comic bg-white dark:bg-comic-dark;
+  }
+
+  /* Comic text shadow */
+  .comic-text-shadow {
+    text-shadow: 3px 3px 0px #1A1A1A;
+  }
+
+  /* Halftone dot pattern */
+  .halftone-dots {
+    background-image: radial-gradient(circle, #1A1A1A 1px, transparent 1px);
+    background-size: 12px 12px;
+  }
+
+  /* Paper texture overlay */
+  .paper-texture {
+    background-image: url('/img/paper-texture.png');
+    background-repeat: repeat;
+    background-size: 200px;
+  }
+
+  /* Striped background */
+  .striped-bg {
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 4px,
+      rgba(0, 0, 0, 0.03) 4px,
+      rgba(0, 0, 0, 0.03) 8px
+    );
+  }
+}
+
+@layer utilities {
+  .border-3 {
+    border-width: 3px;
+  }
+
+  .animate-spin-slow {
+    animation: spin 8s linear infinite;
+  }
+
+  @keyframes spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
