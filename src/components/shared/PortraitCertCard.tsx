@@ -12,13 +12,7 @@ interface PortraitCertCardProps {
 
 export default function PortraitCertCard({ certificate, index }: PortraitCertCardProps) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 40, rotate: -2 }}
-      whileInView={{ opacity: 1, y: 0, rotate: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: index * 0.1, type: 'spring', stiffness: 200, damping: 18 }}
-      className="group relative"
-    >
+    <motion.div initial={{ opacity: 0, y: 40, rotate: -2 }} whileInView={{ opacity: 1, y: 0, rotate: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.1, type: 'spring', stiffness: 200, damping: 18 }} className="group relative">
       {/* Shadow */}
       <div
         className="absolute inset-0 rounded-comic translate-x-2 translate-y-3"
@@ -29,14 +23,7 @@ export default function PortraitCertCard({ certificate, index }: PortraitCertCar
       />
 
       {/* Card */}
-      <motion.div
-        whileHover={{ y: -6, rotate: 1 }}
-        className={cn(
-          'relative bg-white dark:bg-comic-dark border-3 border-comic-dark rounded-comic overflow-hidden',
-          'shadow-comic transition-shadow duration-300',
-          'hover:shadow-comic-lg'
-        )}
-      >
+      <motion.div whileHover={{ y: -6, rotate: 1 }} className={cn('relative bg-white dark:bg-comic-dark border-3 border-comic-dark rounded-comic overflow-hidden', 'shadow-comic transition-shadow duration-300', 'hover:shadow-comic-lg')}>
         {/* Pin / Tack at top */}
         <div className="absolute top-2 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center">
           <div className="w-5 h-5 rounded-full bg-comic-secondary border-2 border-comic-dark shadow-comic" />
@@ -51,19 +38,13 @@ export default function PortraitCertCard({ certificate, index }: PortraitCertCar
             <div className="w-3/4 h-0.5 bg-comic-dark/10 dark:bg-white/10 rounded" />
           </div>
 
-          <h4 className="font-comic text-sm text-comic-dark dark:text-white leading-snug line-clamp-2">
-            {certificate.title}
-          </h4>
+          <h4 className="font-comic text-sm text-comic-dark dark:text-white leading-snug line-clamp-2">{certificate.title}</h4>
 
-          <p className="font-body text-xs text-comic-dark/50 dark:text-white/50 line-clamp-1">
-            {certificate.issuer}
-          </p>
+          <p className="font-body text-xs text-comic-dark/50 dark:text-white/50 line-clamp-1">{certificate.issuer}</p>
 
           {/* Year tag */}
           <div className="inline-flex">
-            <span className="bg-comic-primary/20 text-comic-dark dark:text-white font-comic text-xs px-3 py-1 rounded-comic border-2 border-comic-dark">
-              {certificate.year}
-            </span>
+            <span className="bg-comic-primary/20 text-comic-dark dark:text-white font-comic text-xs px-3 py-1 rounded-comic border-2 border-comic-dark">{certificate.year}</span>
           </div>
 
           {/* PDF Button */}
@@ -78,11 +59,11 @@ export default function PortraitCertCard({ certificate, index }: PortraitCertCar
                 'border-2 border-comic-dark',
                 'bg-comic-secondary text-white',
                 'hover:bg-comic-secondary/80 active:translate-y-0.5',
-                'transition-all duration-200'
+                'transition-all duration-200',
               )}
             >
               <FileText className="w-3.5 h-3.5" />
-              Lihat PDF
+              Show Certificate
               <ExternalLink className="w-3 h-3" />
             </a>
           )}
@@ -96,8 +77,7 @@ export default function PortraitCertCard({ certificate, index }: PortraitCertCar
         <div
           className="absolute inset-0 rounded-comic opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
           style={{
-            background:
-              'linear-gradient(180deg, transparent 40%, rgba(255,212,0,0.1) 60%, transparent 80%)',
+            background: 'linear-gradient(180deg, transparent 40%, rgba(255,212,0,0.1) 60%, transparent 80%)',
           }}
         />
       </motion.div>

@@ -41,7 +41,7 @@ export default function AchievementCard({ achievement, index }: AchievementCardP
           className="inline-flex items-center gap-1.5 font-comic text-xs px-3 py-1.5 rounded-comic border-2 border-comic-dark bg-comic-secondary text-white hover:bg-comic-secondary/80 transition-colors"
         >
           <ExternalLink className="w-3.5 h-3.5" />
-          Lihat Sertifikat
+          Show Certificate
         </a>
       )}
 
