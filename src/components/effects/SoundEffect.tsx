@@ -2,16 +2,17 @@
 
 import { motion, AnimatePresence } from 'framer-motion';
 import { useEffect, useState, useCallback } from 'react';
-import { randomSoundEffect } from '@/lib/utils';
+
+const playfulEmojis = ['✨', '✦', '💖', '🚀', '⚡', '★', '👾'];
 
 export default function SoundEffect() {
-  const [effects, setEffects] = useState<Array<{ id: number; text: string; x: number; y: number }>>([]);
+  const [particles, setParticles] = useState<Array<{ id: number; symbol: string; x: number; y: number }>>([]);
   const [nextId, setNextId] = useState(0);
 
-  const spawnEffect = useCallback(
+  const spawnParticle = useCallback(
     (e: MouseEvent) => {
       const target = e.target as HTMLElement;
-      // Only spawn on interactive elements
+      // Only spawn on interactive clickable buttons / links
       if (
         target.tagName === 'BUTTON' ||
         target.tagName === 'A' ||
@@ -20,36 +21,37 @@ export default function SoundEffect() {
       ) {
         const id = nextId;
         setNextId((n) => n + 1);
-        setEffects((prev) => [
-          ...prev.slice(-4),
-          { id, text: randomSoundEffect(), x: e.clientX, y: e.clientY },
+        const symbol = playfulEmojis[Math.floor(Math.random() * playfulEmojis.length)];
+        setParticles((prev) => [
+          ...prev.slice(-3),
+          { id, symbol, x: e.clientX, y: e.clientY },
         ]);
         setTimeout(() => {
-          setEffects((prev) => prev.filter((ef) => ef.id !== id));
-        }, 1000);
+          setParticles((prev) => prev.filter((p) => p.id !== id));
+        }, 800);
       }
     },
     [nextId]
   );
 
   useEffect(() => {
-    document.addEventListener('click', spawnEffect);
-    return () => document.removeEventListener('click', spawnEffect);
-  }, [spawnEffect]);
+    document.addEventListener('click', spawnParticle);
+    return () => document.removeEventListener('click', spawnParticle);
+  }, [spawnParticle]);
 
   return (
     <AnimatePresence>
-      {effects.map((ef) => (
+      {particles.map((p) => (
         <motion.div
-          key={ef.id}
-          initial={{ scale: 0, opacity: 1, x: ef.x - 40, y: ef.y - 40 }}
-          animate={{ scale: 1.5, opacity: 0, y: ef.y - 120 }}
+          key={p.id}
+          initial={{ scale: 0.5, opacity: 1, x: p.x - 12, y: p.y - 12 }}
+          animate={{ scale: 1.4, opacity: 0, y: p.y - 45 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.8, ease: 'easeOut' }}
-          className="fixed pointer-events-none z-[9998] font-comic text-4xl font-extrabold text-comic-secondary"
+          transition={{ duration: 0.6, ease: 'easeOut' }}
+          className="fixed pointer-events-none z-[9998] text-xl select-none"
           style={{ left: 0, top: 0 }}
         >
-          {ef.text}
+          {p.symbol}
         </motion.div>
       ))}
     </AnimatePresence>

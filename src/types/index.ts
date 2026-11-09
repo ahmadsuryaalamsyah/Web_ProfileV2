@@ -1,11 +1,15 @@
 export interface Profile {
   name: string;
+  role: string;
   subtitle: string[];
   photo: string;
   cvUrl: string;
   email: string;
   linkedin: string;
   whatsapp: string;
+  website: string;
+  location: string;
+  aboutSummary: string;
 }
 
 export interface Education {
@@ -16,6 +20,7 @@ export interface Education {
   gpa: string;
   honors: string;
   description?: string;
+  coursework?: string[];
 }
 
 export interface Experience {
@@ -47,6 +52,7 @@ export interface Project {
   images?: string[];
   technologies: string[];
   liveUrl?: string;
+  proofUrl?: string;
   githubUrl?: string;
   featured: boolean;
 }

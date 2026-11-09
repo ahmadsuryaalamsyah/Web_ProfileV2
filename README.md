@@ -1,70 +1,90 @@
-# Getting Started with Create React App
+# Ahmad Surya Alam Syah – Gen Z Interactive Personal Portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A creative, modern, and aesthetic personal portfolio website built with **Next.js 15 (App Router)**, **Three.js**, **Framer Motion**, and **Tailwind CSS**. Featuring a signature **Interactive 3D Draggable Lanyard** with physics-based Verlet rope and pendulum spring-inertia simulation.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## 🚀 Key Features
 
-### `npm start`
+* **🪪 Interactive 3D Lanyard (Hero Section):**
+  * Real-time 3D ID badge with Verlet rope physics and pendulum spring-inertia swing.
+  * Draggable via mouse and touch gestures with dynamic `touchAction` handling (no mobile scroll-trapping).
+  * Double-sided aesthetic conference badge featuring portrait photo, name, role, degree, GPA 3.90 Cum Laude honors, metallic clip, and holographic sheen.
+  * Ultra-optimized native Three.js WebGL renderer with zero-allocation math loop and in-place BufferGeometry updates.
+  * Responsive camera framing: adaptive Z-distance across mobile, tablet, and desktop viewports.
+  * Automatic fallback to interactive 2.5D CSS spring physics if WebGL is unavailable.
+* **🎨 Modern Gen Z Aesthetic:**
+  * Clean, polished, non-AI-generated design aesthetic.
+  * Bespoke vector geometric monogram (`AS`) for personal branding.
+  * Framer-inspired palette: pastel lavender, soft blush pink, off-white canvas, and obsidian accents.
+  * Expressive typography with **Plus Jakarta Sans** and **Space Grotesk**.
+* **📂 Bento-Grid About Section:**
+  * Concise professional snapshot, academic coursework, key stats (GPA 3.90 Cum Laude, 5 internships, 4+ enterprise systems, 1 copyright), and core engineering competencies.
+* **💼 Interactive Experience Explorer:**
+  * Tabbed timeline and horizontal swipeable mobile pill navigator showcasing real-world internships:
+    * **PT Xlsmart Telecom Sejahtera Tbk** – Front End Developer Intern (Smartfren Next.js web portal)
+    * **CV Finema Design** – Full Stack Developer Intern (ICASVE & Globalizing UB)
+    * **PT Linde Indonesia** – IT Staff Intern (Electrical Maintenance System, M365, Active Directory)
+    * **PT Asuka Engineering Indonesia** – General Affairs & IT Support Intern
+    * **Masjid Raden Patah Brawijaya** – IT Development Intern
+* **🎓 Education & Community:**
+  * Visual hierarchy card highlighting Universitas Brawijaya (Diploma III Information Technology, GPA 3.90, Cum Laude) and PROVOKS community involvement.
+* **⚡ Skills & Competencies:**
+  * Categorized into Frontend & Web Development, IT Support & Administration, Networking & Cybersecurity, Database Architecture, and Tools & Collaboration with domain filtering.
+* **💻 Projects & Lightbox Gallery:**
+  * Production showcase for ICASVE, Globalizing UB, AI-powered Internal Helpdesk, and Electrical Maintenance System with multi-image lightbox modal viewer and live site links.
+* **🏆 Separate Certifications & Achievements:**
+  * Categorized into **Document Previews** (high-res image scans) and **Official Verifications** (accredited credentials with direct Google Drive verification links).
+  * 5 recognized honors and competition finalist awards (Cum Laude, DJKI Copyright, OLIVIA IX Cyber Security, CTF, MAGE 6).
+* **🌐 Next.js 15 SEO & Social Previews:**
+  * Config-based metadata, dynamic 1200x630 OpenGraph banner generator (`/opengraph-image`), automated `robots.txt`, and XML `sitemap.xml`.
+* **📬 Direct Contact:**
+  * Direct email with instant copy feedback, direct WhatsApp integration, and LinkedIn connection links.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 🛠️ Tech Stack
 
-### `npm test`
+* **Framework:** Next.js 15 (App Router)
+* **Language:** TypeScript
+* **Styling:** Tailwind CSS + PostCSS
+* **3D & Physics:** Three.js (Native WebGL Engine)
+* **Animations:** Framer Motion (`framer-motion`), Lenis Smooth Scroll, Canvas Confetti
+* **Icons:** Lucide React
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+---
 
-### `npm run build`
+## 🏁 Getting Started
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### 1. Install dependencies:
+```bash
+npm install
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### 2. Run the development server:
+```bash
+npm run dev
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Open [http://localhost:3000](http://localhost:3000) with your browser to explore the portfolio.
 
-### `npm run eject`
+### 3. Build for production:
+```bash
+npm run build
+npm run start
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### 4. Run Linter:
+```bash
+npm run lint
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+---
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## 👤 Author
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+**Ahmad Surya Alam Syah**
+* Email: [alamsyah200527@gmail.com](mailto:alamsyah200527@gmail.com)
+* LinkedIn: [linkedin.com/in/ahmad-surya-alam-syah](https://www.linkedin.com/in/ahmad-surya-alam-syah/)
+* WhatsApp: [+62 851-5691-4705](https://wa.me/6285156914705)
+* Website: [alamsyah-five.vercel.app](https://alamsyah-five.vercel.app/)

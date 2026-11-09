@@ -1,102 +1,180 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import { aboutSteps } from '@/data/profile';
+import React from 'react';
+import { profile, education } from '@/data/profile';
+import { GraduationCap, Award, MapPin, Briefcase, Code, Shield, Wrench, CheckCircle2 } from 'lucide-react';
 import ScrollReveal from '@/components/effects/ScrollReveal';
-import HalftoneBackground from '@/components/effects/HalftoneBackground';
-import { ArrowDown } from 'lucide-react';
 
 export default function About() {
+  const edu = education[0];
+
   return (
     <section
       id="about"
-      className="relative py-24 md:py-32 bg-white dark:bg-comic-dark"
+      className="relative py-20 sm:py-28 bg-white dark:bg-[#0E0E12] border-y border-neutral-200/80 dark:border-zinc-800"
     >
-      <HalftoneBackground opacity={0.03} />
-
-      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6">
-        {/* Section header */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Header */}
         <ScrollReveal>
-          <div className="text-center mb-16">
-            <span className="font-comic text-sm text-comic-secondary tracking-widest uppercase">
-              Chapter 01
+          <div className="max-w-2xl mb-12">
+            <span className="text-xs font-semibold text-purple-600 dark:text-purple-400 uppercase tracking-widest">
+              About Me
             </span>
-            <h2 className="font-comic text-4xl md:text-6xl text-comic-dark dark:text-white mt-2 tracking-wider">
-              Origin Story
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-neutral-900 dark:text-white tracking-tight mt-1.5">
+              Background &amp; Profile Summary
             </h2>
-            <div className="w-24 h-1.5 bg-comic-primary mx-auto mt-4 rounded-full border-2 border-comic-dark" />
           </div>
         </ScrollReveal>
 
-        {/* Comic story panels */}
-        <div className="relative">
-          {/* Connecting line */}
-          <div className="absolute left-1/2 top-0 bottom-0 w-1 bg-comic-dark/20 dark:bg-white/10 -translate-x-1/2 hidden md:block"
-            style={{
-              backgroundImage:
-                'repeating-linear-gradient(0deg, #FFD400, #FFD400 4px, transparent 4px, transparent 12px)',
-            }}
-          />
+        {/* Bento Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+          {/* Main Bio Card (8 cols) */}
+          <div className="lg:col-span-8">
+            <ScrollReveal delay={0.1}>
+              <div className="h-full bg-neutral-50/70 dark:bg-zinc-900/60 border border-neutral-200/80 dark:border-zinc-800 rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+                    <div>
+                      <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 dark:text-white">
+                        {profile.name}
+                      </h3>
+                      <p className="text-xs sm:text-sm font-medium text-purple-700 dark:text-purple-400 mt-0.5">
+                        {profile.role}
+                      </p>
+                    </div>
 
-          <div className="space-y-8 md:space-y-12">
-            {aboutSteps.map((step, i) => (
-              <ScrollReveal
-                key={step.title}
-                delay={i * 0.1}
-                direction={i % 2 === 0 ? 'left' : 'right'}
-              >
-                <div
-                  className={`flex items-center gap-6 md:gap-10 ${
-                    i % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'
-                  } flex-col md:flex-row`}
-                >
-                  {/* Step card */}
-                  <div className="flex-1 w-full">
-                    <motion.div
-                      whileHover={{ scale: 1.02, rotate: -1 }}
-                      className="relative bg-white dark:bg-comic-dark border-3 border-comic-dark rounded-comic-lg p-6 shadow-comic"
-                    >
-                      <div className="flex items-start gap-4">
-                        <div className="text-4xl md:text-5xl flex-shrink-0">
-                          {step.icon}
-                        </div>
-                        <div>
-                          <h3 className="font-comic text-xl md:text-2xl text-comic-dark dark:text-white tracking-wide">
-                            {step.title}
-                          </h3>
-                          <p className="font-body text-sm md:text-base text-comic-dark/60 dark:text-white/60 mt-2 leading-relaxed">
-                            {step.description}
-                          </p>
-                        </div>
-                      </div>
-                      {/* Panel fold */}
-                      <div className="absolute top-3 right-3 w-4 h-4 bg-comic-primary/30 rotate-45 border-l border-t border-comic-dark opacity-40" />
-                    </motion.div>
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-white dark:bg-zinc-800 border border-neutral-200 dark:border-zinc-700 rounded-full text-xs font-medium text-neutral-700 dark:text-neutral-300">
+                      <MapPin className="w-3.5 h-3.5 text-neutral-500" />
+                      <span>{profile.location}</span>
+                    </div>
                   </div>
 
-                  {/* Arrow connector (desktop) */}
-                  {i < aboutSteps.length - 1 && (
-                    <div className="hidden md:flex items-center justify-center flex-shrink-0">
-                      <motion.div
-                        animate={{ y: [0, 5, 0] }}
-                        transition={{ duration: 2, repeat: Infinity }}
-                      >
-                        <ArrowDown className="w-8 h-8 text-comic-primary" strokeWidth={3} />
-                      </motion.div>
-                    </div>
-                  )}
+                  <p className="text-neutral-700 dark:text-neutral-300 text-base sm:text-lg leading-relaxed font-normal">
+                    {profile.aboutSummary}
+                  </p>
 
-                  {/* Arrow for odd rows */}
-                  {i < aboutSteps.length - 1 && i % 2 === 1 && (
-                    <div className="hidden md:block flex-1" />
-                  )}
-                  {i < aboutSteps.length - 1 && i % 2 === 0 && (
-                    <div className="hidden md:block flex-1" />
-                  )}
+                  <p className="text-neutral-600 dark:text-neutral-400 text-sm sm:text-base leading-relaxed mt-4 font-normal">
+                    Throughout five practical industry internships—including developing Smartfren website components at <strong className="text-neutral-900 dark:text-white font-medium">PT Xlsmart Telecom Sejahtera Tbk</strong> using Next.js, building industrial maintenance systems at <strong className="text-neutral-900 dark:text-white font-medium">PT Linde Indonesia</strong>, and managing enterprise IT support at <strong className="text-neutral-900 dark:text-white font-medium">PT Asuka Engineering Indonesia</strong>—I have built solid end-to-end competencies from interface engineering to systems administration.
+                  </p>
                 </div>
-              </ScrollReveal>
-            ))}
+
+                {/* Coursework & Foundation */}
+                <div className="mt-8 pt-6 border-t border-neutral-200 dark:border-zinc-800">
+                  <span className="text-xs font-semibold text-neutral-500 uppercase tracking-wider block mb-2.5">
+                    Relevant Academic Coursework
+                  </span>
+                  <div className="flex flex-wrap gap-2">
+                    {edu.coursework?.map((course) => (
+                      <span
+                        key={course}
+                        className="px-3 py-1 bg-white dark:bg-zinc-800 border border-neutral-200 dark:border-zinc-700 rounded-lg text-xs font-medium text-neutral-700 dark:text-neutral-300"
+                      >
+                        {course}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </ScrollReveal>
           </div>
+
+          {/* Quick Metrics & Highlights (4 cols) */}
+          <div className="lg:col-span-4 flex flex-col gap-4">
+            {/* Academic Honor */}
+            <ScrollReveal delay={0.15}>
+              <div className="p-5 bg-neutral-50/70 dark:bg-zinc-900/60 border border-neutral-200/80 dark:border-zinc-800 rounded-2xl">
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-xs font-semibold text-neutral-500 uppercase tracking-wider">
+                    Education
+                  </span>
+                  <span className="text-xs font-semibold px-2.5 py-0.5 bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 rounded-full border border-amber-200/80 dark:border-amber-800/40">
+                    {edu.honors}
+                  </span>
+                </div>
+                <div className="text-3xl font-extrabold text-neutral-900 dark:text-white">
+                  3.90 <span className="text-base font-normal text-neutral-500">/ 4.00</span>
+                </div>
+                <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-1">
+                  Diploma III Teknologi Informasi, Universitas Brawijaya (2023 - 2026)
+                </p>
+              </div>
+            </ScrollReveal>
+
+            {/* Practical Track Record */}
+            <ScrollReveal delay={0.2}>
+              <div className="p-5 bg-neutral-50/70 dark:bg-zinc-900/60 border border-neutral-200/80 dark:border-zinc-800 rounded-2xl">
+                <span className="text-xs font-semibold text-neutral-500 uppercase tracking-wider">
+                  Internships Completed
+                </span>
+                <div className="text-3xl font-extrabold text-neutral-900 dark:text-white mt-2">
+                  5 <span className="text-base font-normal text-neutral-500">Industry Roles</span>
+                </div>
+                <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-1">
+                  Telecom, multinational gas manufacturing, engineering &amp; university portals.
+                </p>
+              </div>
+            </ScrollReveal>
+
+            {/* Intellectual Property & Competitions */}
+            <ScrollReveal delay={0.25}>
+              <div className="p-5 bg-neutral-50/70 dark:bg-zinc-900/60 border border-neutral-200/80 dark:border-zinc-800 rounded-2xl">
+                <span className="text-xs font-semibold text-neutral-500 uppercase tracking-wider">
+                  Intellectual Property
+                </span>
+                <div className="text-base font-bold text-neutral-900 dark:text-white mt-2 leading-snug">
+                  Surat Pencatatan Ciptaan (HAKI)
+                </div>
+                <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-1">
+                  Official computer program copyright from DJKI Kemenkumham RI for UMKM Web Portal.
+                </p>
+              </div>
+            </ScrollReveal>
+          </div>
+        </div>
+
+        {/* 3 Core Competency Pillars */}
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <ScrollReveal delay={0.1}>
+            <div className="p-5 rounded-2xl bg-white dark:bg-zinc-900/80 border border-neutral-200/80 dark:border-zinc-800">
+              <div className="w-10 h-10 rounded-xl bg-purple-50 dark:bg-purple-950/40 border border-purple-200/80 dark:border-purple-800/40 flex items-center justify-center text-purple-700 dark:text-purple-300 mb-3.5">
+                <Code className="w-5 h-5" />
+              </div>
+              <h4 className="font-bold text-base text-neutral-900 dark:text-white">
+                Frontend &amp; Full Stack
+              </h4>
+              <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 mt-1.5 leading-relaxed">
+                Building responsive web interfaces with Next.js, React.js, Tailwind CSS, and integrating them with Laravel and REST API backends.
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal delay={0.2}>
+            <div className="p-5 rounded-2xl bg-white dark:bg-zinc-900/80 border border-neutral-200/80 dark:border-zinc-800">
+              <div className="w-10 h-10 rounded-xl bg-pink-50 dark:bg-pink-950/40 border border-pink-200/80 dark:border-pink-800/40 flex items-center justify-center text-pink-700 dark:text-pink-300 mb-3.5">
+                <Wrench className="w-5 h-5" />
+              </div>
+              <h4 className="font-bold text-base text-neutral-900 dark:text-white">
+                Enterprise IT Support &amp; Admin
+              </h4>
+              <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 mt-1.5 leading-relaxed">
+                Managing Microsoft 365, Active Directory, SharePoint, Software Center, printer maintenance, and end-user hardware troubleshooting.
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal delay={0.3}>
+            <div className="p-5 rounded-2xl bg-white dark:bg-zinc-900/80 border border-neutral-200/80 dark:border-zinc-800">
+              <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200/80 dark:border-blue-800/40 flex items-center justify-center text-blue-700 dark:text-blue-300 mb-3.5">
+                <Shield className="w-5 h-5" />
+              </div>
+              <h4 className="font-bold text-base text-neutral-900 dark:text-white">
+                Networking &amp; Security
+              </h4>
+              <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 mt-1.5 leading-relaxed">
+                SD-WAN infrastructure monitoring, NVR CCTV configuration, and national cybersecurity competition finalist experience (OLIVIA IX &amp; CTF).
+              </p>
+            </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>

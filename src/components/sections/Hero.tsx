@@ -1,134 +1,170 @@
 'use client';
 
+import React from 'react';
 import { motion } from 'framer-motion';
-import { Button } from '@/components/ui/button';
-import SpeechBubble from '@/components/effects/SpeechBubble';
-import ComicExplosion from '@/components/effects/ComicExplosion';
-import HalftoneBackground from '@/components/effects/HalftoneBackground';
-import { profile } from '@/data/profile';
-import { useMouseParallax } from '@/hooks/useMouseParallax';
-import Image from 'next/image';
-import { ArrowDown, FileDown, Briefcase } from 'lucide-react';
+import { profile, socialLinks } from '@/data/profile';
+import { ArrowDown, FileDown, Briefcase, Mail, Linkedin, MessageCircle, MapPin } from 'lucide-react';
+import InteractiveLanyard from '@/components/3d/InteractiveLanyard';
+
+const socialIconMap: Record<string, React.ReactNode> = {
+  Mail: <Mail className="w-4 h-4" />,
+  Linkedin: <Linkedin className="w-4 h-4" />,
+  MessageCircle: <MessageCircle className="w-4 h-4" />,
+};
 
 export default function Hero() {
-  const parallax = useMouseParallax(0.02);
-
   const scrollTo = (id: string) => {
     document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-comic-bg dark:bg-comic-dark">
-      {/* Halftone background */}
-      <HalftoneBackground opacity={0.04} />
-      <HalftoneBackground variant="stripes" opacity={0.02} />
+    <section
+      id="hero"
+      className="relative min-h-[92vh] flex items-center justify-center pt-24 pb-16 overflow-hidden bg-[#FAFAFA] dark:bg-[#0D0D11]"
+    >
+      {/* Soft subtle ambient gradient */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[500px] rounded-full bg-gradient-to-tr from-purple-100/40 via-pink-100/30 to-blue-100/30 dark:from-purple-950/20 dark:via-pink-950/15 dark:to-blue-950/15 blur-3xl pointer-events-none -z-10" />
 
-      {/* Comic panel borders */}
-      <div className="absolute inset-4 md:inset-8 border-3 border-comic-dark/20 dark:border-white/10 rounded-comic-lg pointer-events-none" />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-20">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Left: Photo + Name */}
-          <motion.div initial={{ opacity: 0, x: -50 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8, type: 'spring' }} className="text-center lg:text-left">
-            {/* Photo */}
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          {/* Left Column: Intro & Info (7 cols) */}
+          <div className="lg:col-span-7 text-center lg:text-left">
+            {/* Status Pill */}
             <motion.div
-              className="relative inline-block"
-              style={{
-                x: parallax.x * 0.5,
-                y: parallax.y * 0.5,
-              }}
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4 }}
+              className="inline-flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-zinc-900 border border-neutral-200/90 dark:border-zinc-800 rounded-full shadow-sm mb-6"
             >
-              <div className="relative w-56 h-56 md:w-72 md:h-72 mx-auto lg:mx-0">
-                {/* Comic frame */}
-                <div className="absolute inset-0 bg-comic-dark rounded-comic-lg translate-x-3 translate-y-3" />
-                <div className="absolute inset-0 border-4 border-comic-dark rounded-comic-lg overflow-hidden bg-white">
-                  <Image src={profile.photo} alt={profile.name} fill className="object-cover" priority sizes="(max-width: 768px) 224px, 288px" />
-                </div>
-                {/* POW! explosion */}
-                <div className="absolute -top-6 -right-6">
-                  <ComicExplosion size={70} color="#FF4D4D">
-                    <span className="font-comic text-white text-xl z-10 relative">!</span>
-                  </ComicExplosion>
-                </div>
-              </div>
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+              </span>
+              <span className="text-xs font-semibold text-neutral-800 dark:text-neutral-200">
+                Available for Full-time &amp; Projects
+              </span>
+              <span className="text-[11px] font-medium text-neutral-400 dark:text-neutral-500 border-l border-neutral-200 dark:border-zinc-800 pl-2">
+                Gresik / Malang, ID
+              </span>
             </motion.div>
 
             {/* Name */}
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.6 }} className="mt-8">
-              <h1 className="font-comic text-4xl md:text-6xl lg:text-7xl text-comic-dark dark:text-white leading-tight tracking-wider">
-                {profile.name.split(' ').map((word, i) => (
-                  <span key={i} className="block">
-                    {i === 0 && <span className="text-comic-secondary">AHMAD </span>}
-                    {i === 1 && <span className="text-comic-dark dark:text-white">SURYA </span>}
-                    {i === 2 && <span className="text-comic-accent">ALAM </span>}
-                    {i === 3 && <span className="text-comic-primary">SYAH</span>}
-                  </span>
-                ))}
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1, duration: 0.5 }}
+            >
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-neutral-900 dark:text-white leading-[1.12]">
+                Ahmad Surya <br className="hidden sm:inline" />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 via-pink-600 to-indigo-600 dark:from-purple-400 dark:via-pink-400 dark:to-indigo-400">
+                  Alam Syah
+                </span>
               </h1>
             </motion.div>
 
-            {/* Subtitle */}
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5, duration: 0.5 }} className="mt-6 flex flex-wrap justify-center lg:justify-start gap-3">
-              {profile.subtitle.map((sub, i) => (
-                <span
-                  key={sub}
-                  className="font-comic text-sm md:text-base px-4 py-2 bg-white dark:bg-comic-dark/50 border-3 border-comic-dark rounded-comic shadow-comic text-comic-dark dark:text-white tracking-wider"
-                  style={{
-                    transform: `rotate(${i % 2 === 0 ? -1 : 1}deg)`,
-                  }}
+            {/* Role Tags */}
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2, duration: 0.5 }}
+              className="mt-4 flex flex-wrap justify-center lg:justify-start gap-2"
+            >
+              <span className="px-3 py-1 bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 text-xs font-semibold rounded-lg border border-purple-200/60 dark:border-purple-800/40">
+                Front End Developer
+              </span>
+              <span className="px-3 py-1 bg-pink-50 dark:bg-pink-950/40 text-pink-700 dark:text-pink-300 text-xs font-semibold rounded-lg border border-pink-200/60 dark:border-pink-800/40">
+                Web Developer
+              </span>
+              <span className="px-3 py-1 bg-neutral-100 dark:bg-zinc-800 text-neutral-700 dark:text-neutral-300 text-xs font-semibold rounded-lg border border-neutral-200 dark:border-zinc-700">
+                IT Staff &amp; Support
+              </span>
+            </motion.div>
+
+            {/* Intro Summary from CV */}
+            <motion.p
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3, duration: 0.5 }}
+              className="mt-5 text-base sm:text-lg text-neutral-600 dark:text-neutral-300 max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal"
+            >
+              Recently completed Diploma III in Information Technology at{' '}
+              <strong className="font-semibold text-neutral-900 dark:text-white">
+                Universitas Brawijaya
+              </strong>{' '}
+              (GPA 3.90, Cum Laude). Experienced in Next.js, React.js, Laravel, Microsoft 365, Active Directory, and enterprise IT infrastructure across multiple high-impact internships.
+            </motion.p>
+
+            {/* Action Buttons */}
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4, duration: 0.5 }}
+              className="mt-8 flex flex-wrap gap-3.5 justify-center lg:justify-start items-center"
+            >
+              <button
+                onClick={() => scrollTo('#projects')}
+                className="inline-flex items-center gap-2 px-5 py-3 bg-neutral-900 hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-100 text-white dark:text-neutral-900 text-sm font-semibold rounded-xl shadow-sm transition-all"
+              >
+                <Briefcase className="w-4 h-4" />
+                <span>View Projects</span>
+                <ArrowDown className="w-3.5 h-3.5 ml-0.5" />
+              </button>
+
+              <a
+                href={profile.cvUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-3 bg-white hover:bg-neutral-50 dark:bg-zinc-900 dark:hover:bg-zinc-800 text-neutral-800 dark:text-neutral-200 text-sm font-semibold rounded-xl border border-neutral-200 dark:border-zinc-700 shadow-sm transition-all"
+              >
+                <FileDown className="w-4 h-4 text-purple-600 dark:text-purple-400" />
+                <span>Download CV</span>
+              </a>
+            </motion.div>
+
+            {/* Social Links */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.5, duration: 0.5 }}
+              className="mt-8 pt-6 border-t border-neutral-200/80 dark:border-zinc-800 flex flex-wrap items-center justify-center lg:justify-start gap-2.5"
+            >
+              <span className="text-xs font-medium text-neutral-400 dark:text-neutral-500 mr-1">
+                Connect:
+              </span>
+              {socialLinks.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-zinc-900 border border-neutral-200 dark:border-zinc-800 rounded-lg text-xs font-medium text-neutral-700 dark:text-neutral-300 hover:text-purple-600 dark:hover:text-purple-400 transition-colors shadow-sm"
                 >
-                  {sub}
-                </span>
+                  {socialIconMap[social.icon]}
+                  <span>{social.label}</span>
+                </a>
               ))}
             </motion.div>
+          </div>
 
-            {/* Buttons */}
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7, duration: 0.5 }} className="mt-8 flex flex-wrap gap-4 justify-center lg:justify-start">
-              <Button size="lg" onClick={() => scrollTo('#projects')}>
-                <Briefcase className="w-5 h-5 mr-2" />
-                View Projects
-              </Button>
-              <Button size="lg" variant="secondary" asChild>
-                <a href={profile.cvUrl} download>
-                  <FileDown className="w-5 h-5 mr-2" />
-                  Download CV
-                </a>
-              </Button>
-            </motion.div>
-          </motion.div>
+          {/* Right Column: 3D Interactive Lanyard (5 cols) */}
+          <div className="lg:col-span-5 relative flex items-center justify-center">
+            {/* Clean refined badges - visible on wide desktop screens */}
+            <div className="absolute top-4 left-6 hidden xl:inline-flex items-center gap-1.5 px-3 py-1 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md rounded-full border border-neutral-200/80 dark:border-zinc-800 text-[11px] font-semibold text-neutral-700 dark:text-neutral-300 shadow-sm z-20">
+              <span className="w-1.5 h-1.5 rounded-full bg-purple-600" />
+              <span>Interactive 3D Badge</span>
+            </div>
 
-          {/* Right: Speech Bubble */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.4, type: 'spring' }}
-            className="flex flex-col items-center lg:items-end gap-6"
-            style={{
-              x: parallax.x * -0.3,
-              y: parallax.y * -0.3,
-            }}
-          >
-            <SpeechBubble direction="left" size="lg" className="max-w-md">
-              <p className="font-speech text-lg md:text-xl text-comic-dark leading-relaxed">
-                Hi! I&apos;m Alam <span className="inline-block animate-comic-bounce">👋</span>
-              </p>
-              <p className="font-speech text-base md:text-lg text-comic-dark/70 mt-3 leading-relaxed">I build scalable web applications, solve IT problems, and love creating useful software.</p>
-            </SpeechBubble>
+            <div className="absolute bottom-4 right-6 hidden xl:inline-flex items-center gap-1.5 px-3 py-1 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md rounded-full border border-neutral-200/80 dark:border-zinc-800 text-[11px] font-semibold text-neutral-700 dark:text-neutral-300 shadow-sm z-20">
+              <span>Universitas Brawijaya</span>
+              <span className="text-amber-600 font-bold">• Cum Laude</span>
+            </div>
 
-            {/* Floating elements */}
-            <motion.div animate={{ y: [0, -15, 0] }} transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }} className="hidden lg:block">
-              <div className="font-comic text-6xl rotate-12 opacity-20 select-none">💥</div>
-            </motion.div>
-          </motion.div>
+            {/* 3D Component */}
+            <div className="w-full">
+              <InteractiveLanyard photoSrc={profile.photo} />
+            </div>
+          </div>
         </div>
-
-        {/* Scroll indicator */}
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.5 }} className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
-          <span className="font-comic text-xs text-comic-dark/40 dark:text-white/40 tracking-widest">SCROLL</span>
-          <motion.div animate={{ y: [0, 8, 0] }} transition={{ duration: 1.5, repeat: Infinity }}>
-            <ArrowDown className="w-5 h-5 text-comic-dark/30 dark:text-white/30" />
-          </motion.div>
-        </motion.div>
       </div>
     </section>
   );

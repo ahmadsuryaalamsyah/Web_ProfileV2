@@ -1,75 +1,123 @@
 'use client';
 
-import { education } from '@/data/profile';
+import React from 'react';
+import { education, organizations } from '@/data/profile';
+import { GraduationCap, Award, BookOpen, Users, Calendar } from 'lucide-react';
 import ScrollReveal from '@/components/effects/ScrollReveal';
-import HalftoneBackground from '@/components/effects/HalftoneBackground';
-import { GraduationCap, Star } from 'lucide-react';
-import { motion } from 'framer-motion';
 
 export default function Education() {
-  return (
-    <section id="education" className="relative py-24 md:py-32 bg-comic-bg dark:bg-comic-dark/50">
-      <HalftoneBackground opacity={0.04} variant="grid" />
+  const edu = education[0];
+  const org = organizations[0];
 
-      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6">
+  return (
+    <section
+      id="education"
+      className="relative py-20 sm:py-28 bg-white dark:bg-[#0E0E12] border-b border-neutral-200/80 dark:border-zinc-800"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header */}
         <ScrollReveal>
-          <div className="text-center mb-16">
-            <span className="font-comic text-sm text-comic-accent tracking-widest uppercase">Education</span>
-            <h2 className="font-comic text-4xl md:text-6xl text-comic-dark dark:text-white mt-2 tracking-wider">Training Arc</h2>
-            <div className="w-24 h-1.5 bg-comic-accent mx-auto mt-4 rounded-full border-2 border-comic-dark" />
+          <div className="max-w-2xl mb-12">
+            <span className="text-xs font-semibold text-purple-600 dark:text-purple-400 uppercase tracking-widest">
+              Academics
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-neutral-900 dark:text-white tracking-tight mt-1.5">
+              Education &amp; Community
+            </h2>
           </div>
         </ScrollReveal>
 
-        {/* Timeline */}
-        <div className="relative">
-          {/* Main timeline vertical */}
-          <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-1.5 bg-comic-dark dark:bg-white -translate-x-1/2 rounded-full" />
+        {/* Grid: Main Degree + Community */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+          {/* Main Degree Card (8 cols) */}
+          <div className="lg:col-span-8">
+            <ScrollReveal delay={0.1}>
+              <div className="h-full bg-neutral-50/70 dark:bg-zinc-900/60 border border-neutral-200/80 dark:border-zinc-800 rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-white dark:bg-zinc-800 border border-neutral-200 dark:border-zinc-700 rounded-md text-xs font-medium text-neutral-600 dark:text-neutral-400">
+                      <Calendar className="w-3.5 h-3.5 text-neutral-400" />
+                      <span>{edu.period}</span>
+                    </div>
 
-          {education.map((edu, i) => (
-            <ScrollReveal key={edu.id} delay={i * 0.2}>
-              <div className="relative pb-16 last:pb-0">
-                {/* Year marker */}
-                <div className="flex items-center justify-center mb-8">
-                  <motion.div
-                    initial={{ scale: 0 }}
-                    whileInView={{ scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ type: 'spring', stiffness: 200 }}
-                    className="relative z-10 bg-comic-primary border-3 border-comic-dark rounded-comic-lg px-6 py-2 shadow-comic"
-                  >
-                    <span className="font-comic text-xl md:text-2xl text-comic-dark tracking-wider">{edu.period}</span>
-                  </motion.div>
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 rounded-full border border-amber-200/80 dark:border-amber-800/40 text-xs font-semibold">
+                      <Award className="w-3.5 h-3.5 text-amber-600" />
+                      <span>{edu.honors}</span>
+                    </span>
+                  </div>
+
+                  <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 dark:text-white">
+                    {edu.institution}
+                  </h3>
+                  <p className="text-base font-semibold text-purple-700 dark:text-purple-400 mt-1">
+                    {edu.degree}
+                  </p>
+
+                  <p className="text-neutral-600 dark:text-neutral-300 text-sm sm:text-base leading-relaxed mt-4 font-normal">
+                    {edu.description}
+                  </p>
+
+                  {/* Coursework list */}
+                  <div className="mt-6">
+                    <span className="text-xs font-semibold text-neutral-500 uppercase tracking-wider block mb-2.5">
+                      Relevant Coursework
+                    </span>
+                    <div className="flex flex-wrap gap-2">
+                      {edu.coursework?.map((c) => (
+                        <span
+                          key={c}
+                          className="px-3 py-1 bg-white dark:bg-zinc-800 border border-neutral-200 dark:border-zinc-700 rounded-lg text-xs font-medium text-neutral-700 dark:text-neutral-300"
+                        >
+                          {c}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                 </div>
 
-                {/* Content */}
-                <div className="flex justify-center">
-                  <div className="relative w-full max-w-lg bg-white dark:bg-comic-dark border-3 border-comic-dark rounded-comic-lg p-6 md:p-8 shadow-comic-lg">
-                    {/* Graduation cap */}
-                    <div className="absolute -top-5 -left-5 w-10 h-10 bg-comic-accent border-3 border-comic-dark rounded-full flex items-center justify-center shadow-comic">
-                      <GraduationCap className="w-5 h-5 text-white" />
-                    </div>
-
-                    <h3 className="font-comic text-2xl md:text-3xl text-comic-dark dark:text-white tracking-wide">{edu.institution}</h3>
-                    <p className="font-body text-base md:text-lg text-comic-dark/70 dark:text-white/70 mt-1">{edu.degree}</p>
-
-                    {/* GPA + Honors */}
-                    <div className="mt-6 flex flex-wrap gap-4">
-                      <motion.div whileHover={{ scale: 1.05 }} className="flex items-center gap-2 bg-comic-primary/20 border-2 border-comic-dark rounded-comic px-4 py-2">
-                        <Star className="w-5 h-5 text-comic-dark dark:text-white" />
-                        <span className="font-comic text-comic-dark dark:text-white tracking-wide">GPA {edu.gpa}</span>
-                      </motion.div>
-                      <motion.div whileHover={{ scale: 1.05 }} className="flex items-center gap-2 bg-comic-secondary/10 border-2 border-comic-dark rounded-comic px-4 py-2">
-                        <span className="text-lg">🏅</span>
-                        <span className="font-comic text-comic-dark dark:text-white tracking-wide">{edu.honors}</span>
-                      </motion.div>
-                    </div>
-
-                    {edu.description && <p className="font-body text-sm text-comic-dark/50 dark:text-white/50 mt-4 leading-relaxed">{edu.description}</p>}
-                  </div>
+                {/* Bottom GPA Banner */}
+                <div className="mt-8 pt-6 border-t border-neutral-200 dark:border-zinc-800 flex items-baseline gap-2">
+                  <span className="text-xs font-semibold text-neutral-500 uppercase tracking-wider">
+                    Cumulative GPA:
+                  </span>
+                  <span className="text-2xl sm:text-3xl font-extrabold text-neutral-900 dark:text-white">
+                    {edu.gpa}
+                  </span>
                 </div>
               </div>
             </ScrollReveal>
-          ))}
+          </div>
+
+          {/* Student Organization Card (4 cols) */}
+          <div className="lg:col-span-4">
+            <ScrollReveal delay={0.15}>
+              <div className="h-full bg-neutral-50/70 dark:bg-zinc-900/60 border border-neutral-200/80 dark:border-zinc-800 rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                  <div className="w-10 h-10 rounded-xl bg-purple-50 dark:bg-purple-950/40 border border-purple-200/80 dark:border-purple-800/40 flex items-center justify-center text-purple-700 dark:text-purple-300 mb-4">
+                    <Users className="w-5 h-5" />
+                  </div>
+
+                  <span className="text-xs font-semibold text-neutral-500 uppercase tracking-wider block">
+                    Student Organization
+                  </span>
+                  <h3 className="text-lg font-bold text-neutral-900 dark:text-white mt-1">
+                    {org.name}
+                  </h3>
+                  <p className="text-xs font-semibold text-purple-700 dark:text-purple-400 mt-0.5">
+                    {org.role}
+                  </p>
+
+                  <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed mt-4 font-normal">
+                    {org.description}
+                  </p>
+                </div>
+
+                <div className="mt-6 pt-4 border-t border-neutral-200 dark:border-zinc-800 text-xs text-neutral-500 font-medium">
+                  Active collaborative web development and community faculty project contributions.
+                </div>
+              </div>
+            </ScrollReveal>
+          </div>
         </div>
       </div>
     </section>

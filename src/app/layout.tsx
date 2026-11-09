@@ -3,37 +3,68 @@ import './globals.css';
 import { ClientLayout } from './client-layout';
 
 export const metadata: Metadata = {
-  title: 'Ahmad Surya Alam Syah | Software Engineer Portfolio',
+  metadataBase: new URL('https://alamsyah-five.vercel.app'),
+  title: {
+    default: 'Ahmad Surya Alam Syah | IT Staff & Web Developer',
+    template: '%s | Ahmad Surya Alam Syah',
+  },
   description:
-    'Fresh graduate Software Engineer with expertise in full-stack web development, IT infrastructure, and AI-powered solutions. Portfolio showcasing projects and skills.',
+    'Interactive personal portfolio of Ahmad Surya Alam Syah. IT Staff & Web Developer, Front End Developer Intern at PT Xlsmart Telecom Sejahtera Tbk. Universitas Brawijaya graduate (Cum Laude, GPA 3.90). Experienced in Next.js, React, Laravel, Microsoft 365, Active Directory, and IT Infrastructure.',
   keywords: [
     'Ahmad Surya Alam Syah',
-    'Software Engineer',
-    'Full Stack Developer',
-    'Portfolio',
-    'Web Development',
-    'Laravel',
-    'React',
+    'Alam Syah',
+    'IT Staff',
+    'Web Developer',
+    'Front End Developer',
+    'PT Xlsmart Telecom Sejahtera Tbk',
+    'Smartfren',
+    'Universitas Brawijaya',
+    'D3 Teknologi Informasi',
     'Next.js',
-    'IT Support',
+    'React',
+    'Laravel',
+    'Tailwind CSS',
+    'Active Directory',
+    'Microsoft 365',
+    'Portfolio',
   ],
-  authors: [{ name: 'Ahmad Surya Alam Syah' }],
+  authors: [{ name: 'Ahmad Surya Alam Syah', url: 'https://alamsyah-five.vercel.app' }],
+  creator: 'Ahmad Surya Alam Syah',
+  publisher: 'Ahmad Surya Alam Syah',
+  alternates: {
+    canonical: 'https://alamsyah-five.vercel.app',
+  },
   openGraph: {
-    title: 'Ahmad Surya Alam Syah | Software Engineer',
-    description:
-      'Fresh graduate Software Engineer — building scalable web applications and AI-powered solutions.',
     type: 'website',
-    locale: 'en_US',
+    locale: 'id_ID',
+    url: 'https://alamsyah-five.vercel.app',
+    siteName: 'Ahmad Surya Alam Syah Portfolio',
+    title: 'Ahmad Surya Alam Syah | IT Staff & Web Developer',
+    description:
+      'Interactive 3D developer portfolio of Ahmad Surya Alam Syah. Front End Developer Intern at PT Xlsmart Telecom Sejahtera Tbk & Universitas Brawijaya Cum Laude graduate (GPA 3.90).',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Ahmad Surya Alam Syah | Software Engineer',
+    title: 'Ahmad Surya Alam Syah | IT Staff & Web Developer',
     description:
-      'Fresh graduate Software Engineer — building scalable web applications and AI-powered solutions.',
+      'Interactive 3D developer portfolio of Ahmad Surya Alam Syah. Front End Developer Intern at PT Xlsmart Telecom Sejahtera Tbk & Universitas Brawijaya Cum Laude graduate.',
+    creator: '@alamsyah',
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+  icons: {
+    icon: '/favicon.svg',
+    shortcut: '/favicon.svg',
+    apple: '/favicon.svg',
   },
 };
 
@@ -43,11 +74,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="id" suppressHydrationWarning>
       <head>
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#FFF9F2" />
+        <meta name="theme-color" content="#FAF9F6" />
       </head>
       <body>
         <ClientLayout>{children}</ClientLayout>

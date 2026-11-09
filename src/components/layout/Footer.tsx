@@ -1,95 +1,61 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import { socialLinks } from '@/data/profile';
-import { Linkedin, Mail, MessageCircle } from 'lucide-react';
+import React from 'react';
+import { profile, socialLinks } from '@/data/profile';
+import { ArrowUp, Mail, Linkedin, MessageCircle } from 'lucide-react';
+import Logo from '@/components/ui/Logo';
 
-const iconMap: Record<string, React.ReactNode> = {
-  Mail: <Mail className="w-5 h-5" />,
-  Linkedin: <Linkedin className="w-5 h-5" />,
-  MessageCircle: <MessageCircle className="w-5 h-5" />,
+const socialIconMap: Record<string, React.ReactNode> = {
+  Mail: <Mail className="w-4 h-4" />,
+  Linkedin: <Linkedin className="w-4 h-4" />,
+  MessageCircle: <MessageCircle className="w-4 h-4" />,
 };
 
 export default function Footer() {
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
-    <footer className="relative bg-comic-dark text-white overflow-hidden">
-      {/* Comic panel background */}
-      <div
-        className="absolute inset-0 opacity-10"
-        style={{
-          backgroundImage:
-            'radial-gradient(circle, #FFD400 1px, transparent 1px)',
-          backgroundSize: '20px 20px',
-        }}
-      />
+    <footer className="relative bg-white dark:bg-[#0D0D11] border-t border-neutral-200/80 dark:border-zinc-800 py-12 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+          {/* Brand */}
+          <Logo size="sm" />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-16">
-        <div className="text-center">
-          {/* "The End" title */}
-          <motion.div
-            initial={{ scale: 0 }}
-            whileInView={{ scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ type: 'spring', stiffness: 200, damping: 12 }}
-            className="inline-block mb-6"
-          >
-            <div className="relative">
-              <h2 className="font-comic text-5xl md:text-7xl text-comic-primary tracking-widest">
-                THE END
-              </h2>
-              <div className="absolute -top-3 -right-6 w-8 h-8 bg-comic-secondary rounded-full border-2 border-white flex items-center justify-center">
-                <span className="text-white text-xs">!</span>
-              </div>
-            </div>
-          </motion.div>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.3 }}
-            className="font-speech text-lg md:text-xl text-white/70 mb-8"
-          >
-            ...but every great story has another chapter.
-          </motion.p>
-
-          {/* Social links */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.5 }}
-            className="flex justify-center gap-4 mb-10"
-          >
-            {socialLinks.map((link) => (
+          {/* Social Links & Back to Top */}
+          <div className="flex items-center gap-2.5">
+            {socialLinks.map((social) => (
               <a
-                key={link.label}
-                href={link.href}
+                key={social.label}
+                href={social.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-12 h-12 bg-white text-comic-dark rounded-comic border-3 border-comic-dark flex items-center justify-center hover:bg-comic-primary hover:-translate-y-1 transition-all duration-200 shadow-comic"
-                aria-label={link.label}
+                aria-label={social.label}
+                className="w-9 h-9 rounded-xl bg-neutral-50 dark:bg-zinc-900 border border-neutral-200/80 dark:border-zinc-800 flex items-center justify-center text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-zinc-800 transition-colors shadow-xs"
               >
-                {iconMap[link.icon] || <Mail className="w-5 h-5" />}
+                {socialIconMap[social.icon]}
               </a>
             ))}
-          </motion.div>
 
-          {/* Copyright */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.7 }}
-            className="border-t-2 border-white/20 pt-6"
-          >
-            <p className="font-comic text-sm text-white/50 tracking-wide">
-              © {new Date().getFullYear()} Ahmad Surya Alam Syah. All rights reserved.
-            </p>
-            <p className="font-comic text-xs text-white/30 mt-1 tracking-wider">
-              Built with Next.js · TypeScript · Tailwind CSS · Framer Motion · GSAP
-            </p>
-          </motion.div>
+            <button
+              onClick={scrollToTop}
+              aria-label="Scroll to top"
+              className="w-9 h-9 rounded-xl bg-neutral-900 hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-100 text-white dark:text-neutral-900 flex items-center justify-center shadow-xs transition-colors ml-1"
+            >
+              <ArrowUp className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+
+        {/* Bottom copyright line */}
+        <div className="mt-8 pt-8 border-t border-neutral-200/70 dark:border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-500 dark:text-neutral-400 font-medium">
+          <p>© {new Date().getFullYear()} Ahmad Surya Alam Syah. All rights reserved.</p>
+          <div className="flex items-center gap-2 text-neutral-400 dark:text-neutral-500 text-[11px]">
+            <span>Gresik &amp; Malang, Indonesia</span>
+            <span>•</span>
+            <span className="text-purple-600 dark:text-purple-400 font-medium">Cum Laude (GPA 3.90)</span>
+          </div>
         </div>
       </div>
     </footer>
