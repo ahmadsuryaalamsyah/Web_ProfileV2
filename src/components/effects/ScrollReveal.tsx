@@ -1,7 +1,7 @@
 'use client';
 
 import { cn } from '@/lib/utils';
-import { motion, type Variants } from 'framer-motion';
+import { motion, useReducedMotion, type Variants } from 'framer-motion';
 import { ReactNode } from 'react';
 
 interface ScrollRevealProps {
@@ -18,14 +18,20 @@ export default function ScrollReveal({
   className,
   direction = 'up',
   delay = 0,
-  duration = 0.6,
+  duration = 0.28,
   once = true,
 }: ScrollRevealProps) {
+  const prefersReduced = useReducedMotion();
+
+  if (prefersReduced) {
+    return <div className={cn(className)}>{children}</div>;
+  }
+
   const directionOffset = {
-    up: { y: 40, x: 0 },
-    down: { y: -40, x: 0 },
-    left: { y: 0, x: 40 },
-    right: { y: 0, x: -40 },
+    up: { y: 12, x: 0 },
+    down: { y: -12, x: 0 },
+    left: { y: 0, x: 14 },
+    right: { y: 0, x: -14 },
   };
 
   const variants: Variants = {
@@ -39,8 +45,8 @@ export default function ScrollReveal({
       y: 0,
       transition: {
         duration,
-        delay,
-        ease: [0.25, 0.4, 0.25, 1],
+        delay: Math.min(delay, 0.12),
+        ease: [0.22, 1, 0.36, 1],
       },
     },
   };
@@ -50,7 +56,7 @@ export default function ScrollReveal({
       variants={variants}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once, margin: '-50px' }}
+      viewport={{ once, amount: 'some' }}
       className={cn(className)}
     >
       {children}

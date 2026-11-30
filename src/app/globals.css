@@ -82,7 +82,7 @@
   }
 
   .playful-card-soft {
-    @apply bg-white/80 dark:bg-canvas-cardDark/80 backdrop-blur-md border border-[#111019]/10 dark:border-white/10 rounded-3xl shadow-sm hover:shadow-md transition-all duration-300;
+    @apply bg-white/95 dark:bg-canvas-cardDark/95 border border-[#111019]/10 dark:border-white/10 rounded-3xl shadow-sm hover:shadow-md transition-all duration-300;
   }
 
   /* Gen Z Sticker Pill */

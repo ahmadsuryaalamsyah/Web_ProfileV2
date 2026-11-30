@@ -3,12 +3,13 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
-import { projects } from '@/data/profile';
+import { useProjectsApi } from '@/hooks/useSectionData';
 import { Project } from '@/types';
 import { ExternalLink, Images, X, ChevronLeft, ChevronRight, Eye, ShieldCheck } from 'lucide-react';
 import ScrollReveal from '@/components/effects/ScrollReveal';
 
 export default function Projects() {
+  const { data: projects } = useProjectsApi();
   const [selectedGalleryProject, setSelectedGalleryProject] = useState<Project | null>(null);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 

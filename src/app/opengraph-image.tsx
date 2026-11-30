@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 
-export const alt = 'Ahmad Surya Alam Syah | IT Staff & Web Developer';
+export const alt = 'Ahmad Surya Alam Syah | Quality Assurance & Front-End Web Developer';
 export const size = {
   width: 1200,
   height: 630,
@@ -128,19 +128,19 @@ export default async function Image() {
           </div>
 
           <div style={{ fontSize: '24px', fontWeight: 600, color: '#DDD6FE', marginTop: '6px' }}>
-            IT Staff &amp; Web Developer
+            Quality Assurance &amp; Front-End Web Developer
           </div>
 
           <div style={{ fontSize: '16px', color: '#94A3B8', maxWidth: '820px', lineHeight: 1.5 }}>
-            Front End Developer Intern at PT Xlsmart Telecom Sejahtera Tbk. Experienced in Next.js,
-            React, Laravel, Microsoft 365, Active Directory, and Enterprise IT Infrastructure.
+            Quality Assurance &amp; Front-End Developer Intern at PT XLSmart Telecom Sejahtera Tbk.
+            Experienced in Katalon, Playwright, Postman, Next.js, React, and Laravel.
           </div>
         </div>
 
         {/* Bottom Tech Pills */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-            {['Next.js', 'React.js', 'Laravel', 'Microsoft 365', 'Active Directory', 'BNSP Certified'].map(
+            {['Katalon', 'Playwright', 'Postman', 'Next.js', 'React.js', 'Laravel'].map(
               (tech) => (
                 <div
                   key={tech}

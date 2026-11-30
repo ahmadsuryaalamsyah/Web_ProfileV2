@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MessageCircle, Mail, Linkedin, X } from 'lucide-react';
-import { socialLinks } from '@/data/profile';
+import { useProfileApi } from '@/hooks/useSectionData';
 
 const iconMap: Record<string, React.ReactNode> = {
   Mail: <Mail className="w-4 h-4" />,
@@ -12,6 +12,9 @@ const iconMap: Record<string, React.ReactNode> = {
 };
 
 export default function FloatingContact() {
+  const {
+    data: { socialLinks },
+  } = useProfileApi();
   const [isOpen, setIsOpen] = useState(false);
 
   return (

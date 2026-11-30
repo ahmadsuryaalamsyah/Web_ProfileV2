@@ -15,17 +15,17 @@ import {
 
 export const profile: Profile = {
   name: 'Ahmad Surya Alam Syah',
-  role: 'IT Staff | Web Developer',
-  subtitle: ['IT Staff', 'Web Developer', 'Frontend Developer'],
+  role: 'Quality Assurance & Front-End Web Developer',
+  subtitle: ['Quality Assurance', 'Front-End Web Developer', 'IT Staff & Support'],
   photo: '/img/profile23.png',
   cvUrl: 'https://drive.google.com/file/d/1_oerOZ-k0PytHkLKukjVfyYY8IteNwEa/view?usp=sharing',
   email: 'alamsyah200527@gmail.com',
   linkedin: 'https://www.linkedin.com/in/ahmad-surya-alam-syah/',
   whatsapp: 'https://wa.me/6285156914705',
   website: 'https://alamsyah-five.vercel.app/',
-  location: 'Desa Semampir Cerme, Gresik, Jawa Timur',
+  location: 'Cerme, Gresik, Jawa Timur',
   aboutSummary:
-    'Recently completed Diploma III in Information Technology at Universitas Brawijaya, with hands-on experience in web development, IT support and system administration through internships and real-world projects. Skilled in Laravel, React.js, Microsoft 365 Administration, Active Directory and IT infrastructure support. Strong problem-solving abilities, adaptability and collaborative teamwork skills.',
+    'Information Technology graduate from Universitas Brawijaya with hands-on experience in Quality Assurance and Front-End Web Development. Experienced in manual and automated testing using Katalon, Playwright, and Postman, as well as building web applications with Next.js and Laravel. Adaptable, detail-oriented, and used to collaborating in fast-paced teams.',
 };
 
 export const education: Education[] = [
@@ -37,7 +37,7 @@ export const education: Education[] = [
     gpa: '3.90 / 4.00',
     honors: 'Cum Laude',
     description:
-      'Completed Diploma III in Information Technology with high honors (GPA 3.90/4.00, Cum Laude). Strong foundation in modern software engineering, web application development, and enterprise IT infrastructure.',
+      'Completed Diploma III in Information Technology with high honors (GPA 3.90/4.00, Cum Laude). Strong foundation in quality assurance, modern front-end engineering, database systems, and enterprise IT infrastructure.',
     coursework: [
       'Data Structures',
       'Database Systems',
@@ -51,125 +51,119 @@ export const education: Education[] = [
 export const experiences: Experience[] = [
   {
     id: 'xlsmart',
-    company: 'PT Xlsmart Telecom Sejahtera Tbk',
-    role: 'Front End Developer Intern',
+    company: 'PT XLSmart Telecom Sejahtera Tbk',
+    role: 'Digital Channel (Quality Assurance & Front-End Developer) | Internship',
     period: 'Aug 2026 – Present',
     highlights: [
-      'Contributed to the development and maintenance of the official Smartfren website using Next.js',
-      'Implemented reusable frontend components and responsive interfaces based on project requirements and existing design systems',
-      'Integrated frontend components with backend APIs to support dynamic content and seamless web functionality',
-      'Collaborated with the development team using Jira to manage tasks, track development progress, and handle project ticketing',
-    ],
-  },
-  {
-    id: 'finema',
-    company: 'CV FINEMA DESIGN',
-    role: 'Full Stack Developer Intern',
-    period: 'Juli 2025 - November 2025',
-    highlights: [
-      'Developed two official Universitas Brawijaya websites (ICASVE and Globalizing UB) using Laravel to support international conferences and university internationalization programs',
-      'Implemented responsive and user-friendly interfaces based on project requirements to enhance accessibility and user experience',
-      'Integrated front-end components with backend systems to enable dynamic content management and seamless functionality',
-      'Collaborated with the development team to deliver scalable and maintainable web applications within project timelines',
+      'Performed manual and automated testing using Katalon and Playwright to validate features, UI responsiveness, and prevent bugs before deployment on the official Smartfren website',
+      'Tested backend APIs using Postman and inspected frontend performance, network requests, and console errors using Browser DevTools',
+      'Collaborated with the team using Jira to manage tasks, track bugs, and handle project ticketing, while maintaining QA test documentation and reports on SharePoint',
+      'Contributed to the website revamp from WordPress to Next.js, building reusable frontend components and responsive interfaces integrated with backend APIs',
+      'Developed dedicated Smartfren promotional campaign pages, including Device Bundling and Kuota Anti Hangus, integrated with web analytics and tracking tags (Google Analytics, Meta Pixel, TikTok Tag) to support user acquisition',
     ],
   },
   {
     id: 'linde',
     company: 'PT LINDE INDONESIA',
-    role: 'IT Staff Intern',
+    role: 'IT Staff | Internship',
     period: 'November 2025 – December 2025',
     highlights: [
       'Developed an internal Electrical Maintenance System deployed across two plants, improving maintenance efficiency and operational tracking',
-      'Managed Microsoft 365 licenses, user access via Active Directory and organized SharePoint environments to enhance data security and access control',
-      'Utilized Software Center for centralized application deployment and installation across user devices',
-      'Monitored SD-WAN network infrastructure to ensure stable global server connectivity',
-      'Installed and configured NVR-based CCTV systems to strengthen company security infrastructure',
-      'Successfully achieved weekly KPI targets in alignment with company performance standards',
+      'Managed Microsoft 365 licenses, user access via Active Directory, and organized SharePoint environments to enhance data security and access control',
+      'Utilized Software Center for centralized application deployment and installation across user devices, and monitored SD-WAN network infrastructure',
+      'Installed and configured NVR-based CCTV systems to strengthen company security infrastructure and achieved weekly KPI targets',
+    ],
+  },
+  {
+    id: 'finema',
+    company: 'CV FINEMA DESIGN',
+    role: 'Full Stack Developer | Internship',
+    period: 'July 2025 – November 2025',
+    highlights: [
+      'Developed two official Universitas Brawijaya websites (ICASVE and Globalizing UB) using Laravel to support international conferences and university internationalization programs',
+      'Implemented responsive, user-friendly interfaces and integrated front-end components with backend systems for dynamic content management',
     ],
   },
   {
     id: 'asuka',
     company: 'PT ASUKA ENGINEERING INDONESIA',
-    role: 'General Affairs & IT Support Intern',
+    role: 'General Affairs & IT Support | Internship',
     period: 'July 2025 – October 2025',
     highlights: [
-      'Configured user accounts, installed software, and maintained IT equipment to support daily business operations',
-      'Coordinated network troubleshooting to improve IT infrastructure stability',
-      'Performed maintenance and repair of printers and fingerprint attendance systems to ensure uninterrupted office operations',
-      'Managed General Affairs administration including reimbursements, employee attendance and BPJS records, ensuring well-organized operational documentation',
+      'Configured user accounts, installed software, maintained IT equipment, and coordinated network troubleshooting to improve infrastructure stability',
+      'Performed maintenance of printers and fingerprint attendance systems, and managed General Affairs administration including reimbursements, attendance, and BPJS records',
     ],
   },
   {
     id: 'mrp',
     company: 'MASJID RADEN PATAH BRAWIJAYA',
-    role: 'IT Development Intern',
+    role: 'IT Development | Internship',
     period: 'September 2024 – September 2025',
     highlights: [
-      'Developed and maintained the official CMS-based website to support information dissemination and community engagement',
-      'Managed feature updates and digital content to improve communication effectiveness',
-      'Enhanced website security and system stability through routine monitoring and technical troubleshooting',
+      'Developed and maintained the official CMS-based website, managing feature updates, digital content, routine security monitoring, and technical troubleshooting',
     ],
   },
 ];
 
 export const skillCategories: SkillCategory[] = [
   {
+    id: 'qa-testing',
+    title: 'Quality Assurance & Testing',
+    icon: '🧪',
+    skills: [
+      { name: 'Manual & Automated Testing', level: 9, icon: '✅' },
+      { name: 'Katalon & Playwright', level: 9, icon: '🎭' },
+      { name: 'API Testing (Postman)', level: 9, icon: '📮' },
+      { name: 'Functional & Regression Testing', level: 9, icon: '🔄' },
+      { name: 'Browser DevTools Inspection', level: 9, icon: '🔍' },
+      { name: 'Bug Tracking (Jira & SharePoint)', level: 9, icon: '📋' },
+    ],
+  },
+  {
     id: 'frontend',
-    title: 'Frontend & Web Development',
+    title: 'Web Development & Frontend',
     icon: '💻',
     skills: [
-      { name: 'Next.js', level: 9, icon: '▲' },
-      { name: 'React.js', level: 9, icon: '⚛️' },
-      { name: 'Laravel', level: 9, icon: '🔺' },
-      { name: 'JavaScript & HTML/CSS', level: 9, icon: '📜' },
+      { name: 'Next.js & React.js', level: 9, icon: '▲' },
+      { name: 'Laravel & PHP', level: 9, icon: '🔺' },
+      { name: 'HTML, CSS & JavaScript', level: 9, icon: '📜' },
       { name: 'Tailwind CSS', level: 9, icon: '🎨' },
       { name: 'REST API Integration', level: 9, icon: '🔗' },
+      { name: 'GA, Meta Pixel & TikTok Tag', level: 8, icon: '📈' },
     ],
   },
   {
     id: 'it-support',
-    title: 'IT Support & Administration',
+    title: 'IT Infrastructure & Support',
     icon: '🛠️',
     skills: [
-      { name: 'Microsoft 365 Administration', level: 9, icon: '📧' },
-      { name: 'Active Directory & SharePoint', level: 9, icon: '👥' },
-      { name: 'IT Support & Troubleshooting', level: 9, icon: '🔧' },
+      { name: 'Microsoft 365 & SharePoint', level: 9, icon: '📧' },
+      { name: 'Active Directory Management', level: 9, icon: '👥' },
+      { name: 'IT Support & Network Troubleshooting', level: 9, icon: '🔧' },
+      { name: 'SD-WAN & NVR CCTV Systems', level: 8, icon: '📡' },
       { name: 'Software Center Deployment', level: 8, icon: '💻' },
-      { name: 'Hardware & Attendance Maintenance', level: 9, icon: '🖨️' },
     ],
   },
   {
-    id: 'networking-security',
-    title: 'Networking & Cybersecurity',
-    icon: '🌐',
-    skills: [
-      { name: 'Network Setup & Troubleshooting', level: 9, icon: '🔌' },
-      { name: 'SD-WAN Monitoring', level: 8, icon: '📡' },
-      { name: 'NVR CCTV Configuration', level: 8, icon: '📹' },
-      { name: 'Cybersecurity Fundamentals', level: 8, icon: '🛡️' },
-      { name: 'Vulnerability Awareness', level: 8, icon: '🔍' },
-    ],
-  },
-  {
-    id: 'database',
-    title: 'Database & Architecture',
+    id: 'database-security',
+    title: 'Database & Cybersecurity',
     icon: '🗄️',
     skills: [
-      { name: 'MySQL', level: 9, icon: '🐬' },
       { name: 'Database Management (BNSP Certified)', level: 9, icon: '📊' },
-      { name: 'PostgreSQL', level: 8, icon: '🐘' },
-      { name: 'Data Structures & Systems', level: 9, icon: '📑' },
+      { name: 'MySQL & PostgreSQL', level: 9, icon: '🐬' },
+      { name: 'Cybersecurity Fundamentals', level: 8, icon: '🛡️' },
+      { name: 'Figma UI Implementation', level: 9, icon: '🎯' },
     ],
   },
   {
-    id: 'tools-workflow',
-    title: 'Design, Tools & Collaboration',
+    id: 'soft-skills',
+    title: 'Collaboration & Languages',
     icon: '⚡',
     skills: [
-      { name: 'UI Implementation from Figma', level: 9, icon: '🎨' },
-      { name: 'Responsive Web Design', level: 9, icon: '📱' },
-      { name: 'Git & Version Control', level: 9, icon: '📦' },
-      { name: 'Jira Project Ticketing', level: 9, icon: '📋' },
+      { name: 'Problem Solving & Analytical Thinking', level: 9, icon: '🧠' },
+      { name: 'Team Collaboration & Communication', level: 9, icon: '🤝' },
+      { name: 'Indonesian (Native)', level: 10, icon: '🇮🇩' },
+      { name: 'English (Basic Working Proficiency)', level: 7, icon: '🇬🇧' },
     ],
   },
 ];
@@ -179,7 +173,7 @@ export const projects: Project[] = [
     id: 'icasve',
     title: 'ICASVE (International Conference Website)',
     description:
-      'Developed both front-end and back-end homepage components for the International Conference on Applied Science for Vocational Education, ensuring seamless data synchronization between client-side and server-side.',
+      'Developed front-end and back-end homepage components with responsive UI design and dynamic backend synchronization for the International Conference on Applied Science for Vocational Education.',
     image: '/img/projects/icasve.png',
     technologies: ['Laravel', 'MySQL', 'Bootstrap', 'JavaScript'],
     liveUrl: 'https://icasve.ub.ac.id/',
@@ -189,7 +183,7 @@ export const projects: Project[] = [
     id: 'ultksp-vokasi',
     title: 'ULTKSP Vokasi (Integrated Service System)',
     description:
-      'Implemented a responsive user interface based on Figma designs and integrated it with REST APIs, improving the efficiency of faculty digital services and transforming UI designs into reusable components.',
+      'Implemented a responsive user interface from Figma designs integrated with REST APIs, ensuring reusable components and cross-browser compatibility for Faculty of Vocational Studies digital services.',
     image: '/img/projects/sja/sja1.png',
     images: [
       '/img/projects/sja/sja1.png',
@@ -205,7 +199,7 @@ export const projects: Project[] = [
     id: 'globalizing-ub',
     title: 'Globalizing UB Website',
     description:
-      'Developed website interfaces based on Figma designs using Laravel and Tailwind CSS, delivering a responsive and well-structured layout to support Universitas Brawijaya internationalization programs.',
+      'Built website interfaces based on Figma designs using Laravel and Tailwind CSS with adaptive layouts across devices to support Universitas Brawijaya internationalization programs.',
     image: '/img/projects/gub.png',
     technologies: ['Laravel', 'Tailwind CSS', 'MySQL', 'JavaScript'],
     liveUrl: 'https://gub.ub.ac.id/',
@@ -391,11 +385,11 @@ export const organizations: Organization[] = [
 ];
 
 export const careerInterests: CareerInterest[] = [
-  { id: 'frontend', title: 'Front End Developer', level: 10, icon: '🎨' },
-  { id: 'itsupport', title: 'IT Support & Systems', level: 10, icon: '🛠️' },
+  { id: 'qa', title: 'Quality Assurance (QA)', level: 10, icon: '🧪' },
+  { id: 'frontend', title: 'Front-End Web Developer', level: 10, icon: '🎨' },
   { id: 'webdev', title: 'Web Developer', level: 9, icon: '💻' },
   { id: 'fullstack', title: 'Full Stack Developer', level: 9, icon: '⚡' },
-  { id: 'sysadmin', title: 'System Administration', level: 8, icon: '🏢' },
+  { id: 'itsupport', title: 'IT Support & Systems', level: 9, icon: '🛠️' },
   { id: 'cybersec', title: 'Cybersecurity', level: 8, icon: '🛡️' },
 ];
 

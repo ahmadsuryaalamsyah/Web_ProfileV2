@@ -1,11 +1,14 @@
 'use client';
 
 import React from 'react';
-import { education, organizations } from '@/data/profile';
+import { useEducationApi } from '@/hooks/useSectionData';
 import { GraduationCap, Award, BookOpen, Users, Calendar } from 'lucide-react';
 import ScrollReveal from '@/components/effects/ScrollReveal';
 
 export default function Education() {
+  const {
+    data: { education, organizations },
+  } = useEducationApi();
   const edu = education[0];
   const org = organizations[0];
 

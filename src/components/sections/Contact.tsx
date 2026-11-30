@@ -1,11 +1,14 @@
 'use client';
 
 import React, { useState } from 'react';
-import { profile } from '@/data/profile';
+import { useProfileApi } from '@/hooks/useSectionData';
 import { Mail, Linkedin, MessageCircle, Copy, Check, ExternalLink, MapPin } from 'lucide-react';
 import ScrollReveal from '@/components/effects/ScrollReveal';
 
 export default function Contact() {
+  const {
+    data: { profile },
+  } = useProfileApi();
   const [copied, setCopied] = useState(false);
 
   const copyEmail = async () => {
@@ -33,14 +36,14 @@ export default function Contact() {
               Let&apos;s Connect
             </h2>
             <p className="mt-2 text-sm sm:text-base text-neutral-600 dark:text-neutral-400">
-              Open for full-time opportunities, software development roles, IT support engineering, and freelance projects.
+              Open for full-time opportunities in Quality Assurance, Front-End Web Development, IT Support, and collaborative projects.
             </p>
           </div>
         </ScrollReveal>
 
         {/* Contact Card */}
         <ScrollReveal delay={0.1}>
-          <div className="bg-neutral-50/70 dark:bg-zinc-900/60 border border-neutral-200/80 dark:border-zinc-800 rounded-2xl p-8 sm:p-12 text-center max-w-2xl mx-auto shadow-sm">
+          <div className="bg-neutral-50/70 dark:bg-zinc-900/60 border border-neutral-200/80 dark:border-zinc-800 rounded-2xl p-5 sm:p-10 text-center max-w-2xl mx-auto shadow-sm">
             {/* Email Box */}
             <div className="p-3 bg-white dark:bg-zinc-800 border border-neutral-200 dark:border-zinc-700 rounded-xl flex flex-col sm:flex-row items-center justify-between gap-3 shadow-sm">
               <div className="flex items-center gap-3 pl-2 truncate">

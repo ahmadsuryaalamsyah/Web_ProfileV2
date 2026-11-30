@@ -149,8 +149,8 @@ export function createCardTexture(
 
     // Primary Professional Role
     ctx.fillStyle = '#6D28D9';
-    ctx.font = '700 22px "Space Grotesk", sans-serif';
-    ctx.fillText('IT Staff & Web Developer', width / 2, 796);
+    ctx.font = '700 20px "Space Grotesk", sans-serif';
+    ctx.fillText('Quality Assurance & Front-End Web Developer', width / 2, 796);
 
     // Pill Badge
     const pillW = 440;
@@ -181,9 +181,9 @@ export function createCardTexture(
     ctx.stroke();
 
     const rows = [
-      { label: 'CURRENT ROLE', value: 'Front End Developer Intern at PT Xlsmart' },
-      { label: 'TECH FOCUS', value: 'Next.js • React • Laravel • M365 • IT Support' },
-      { label: 'LOCATION', value: 'Desa Semampir Cerme, Gresik, Jawa Timur' },
+      { label: 'CURRENT ROLE', value: 'QA & Front-End Intern at PT XLSmart' },
+      { label: 'TECH FOCUS', value: 'Katalon • Playwright • Next.js • Laravel' },
+      { label: 'LOCATION', value: 'Cerme, Gresik, Jawa Timur' },
     ];
 
     let rowY = boxY + 38;
@@ -290,8 +290,8 @@ export function createCardTexture(
     bctx.fillText('ALAM.DEV', width / 2, 170);
 
     bctx.fillStyle = '#A78BFA';
-    bctx.font = '700 18px "Plus Jakarta Sans", sans-serif';
-    bctx.fillText('IT STAFF & WEB DEVELOPER', width / 2, 205);
+    bctx.font = '700 17px "Plus Jakarta Sans", sans-serif';
+    bctx.fillText('QA & FRONT-END WEB DEVELOPER', width / 2, 205);
 
     // Separator
     bctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
@@ -312,7 +312,7 @@ export function createCardTexture(
       { k: 'Phone / WA', v: '+62 851-5691-4705' },
       { k: 'LinkedIn', v: 'linkedin.com/in/ahmad-surya-alam-syah' },
       { k: 'Website', v: 'alamsyah-five.vercel.app' },
-      { k: 'Location', v: 'Desa Semampir Cerme, Gresik, Jawa Timur' },
+      { k: 'Location', v: 'Cerme, Gresik, Jawa Timur' },
     ];
 
     let iy = contactY + 45;
@@ -330,12 +330,12 @@ export function createCardTexture(
 
     // Core Tech Stack Pill Grid
     const techStack = [
-      'Next.js & React',
-      'Laravel & PHP',
+      'Katalon & Playwright',
+      'Postman & Browser DevTools',
+      'Next.js & React.js',
+      'Laravel & REST APIs',
+      'Jira & SharePoint QA',
       'M365 & Active Directory',
-      'SD-WAN & Network Support',
-      'BNSP Database Certified',
-      'Hardware & Attendance Systems',
     ];
 
     const ty = 710;
@@ -419,8 +419,8 @@ export function createStrapTexture(): HTMLCanvasElement {
   ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
   ctx.font = '700 20px "Space Grotesk", sans-serif';
   ctx.textAlign = 'center';
-  for (let offset = -800; offset <= 800; offset += 360) {
-    ctx.fillText('AHMAD SURYA ALAM SYAH  —  IT STAFF & WEB DEVELOPER', offset, 7);
+  for (let offset = -800; offset <= 800; offset += 380) {
+    ctx.fillText('AHMAD SURYA ALAM SYAH  —  QA & FRONT-END DEVELOPER', offset, 7);
   }
   ctx.restore();
 

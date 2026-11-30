@@ -1,10 +1,11 @@
 'use client';
 
 import React from 'react';
-import { careerInterests } from '@/data/profile';
+import { useCareerApi } from '@/hooks/useSectionData';
 import ScrollReveal from '@/components/effects/ScrollReveal';
 
 export default function Career() {
+  const { data: careerInterests } = useCareerApi();
   return (
     <section
       id="career"

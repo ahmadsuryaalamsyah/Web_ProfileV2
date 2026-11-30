@@ -2,10 +2,11 @@
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { skillCategories } from '@/data/profile';
+import { useSkillsApi } from '@/hooks/useSectionData';
 import ScrollReveal from '@/components/effects/ScrollReveal';
 
 export default function Skills() {
+  const { data: skillCategories } = useSkillsApi();
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
 
   const displayedCategories = activeCategory

@@ -3,12 +3,13 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
-import { certificates } from '@/data/profile';
+import { useCertificatesApi } from '@/hooks/useSectionData';
 import { Certificate } from '@/types';
 import { Award, ExternalLink, X, Eye, FileCheck, Image as ImageIcon, ShieldCheck } from 'lucide-react';
 import ScrollReveal from '@/components/effects/ScrollReveal';
 
 export default function Certificates() {
+  const { data: certificates } = useCertificatesApi();
   // Separated into two distinct categories without "All"
   const [activeTab, setActiveTab] = useState<'previews' | 'verifications'>('previews');
   const [activeModalCert, setActiveModalCert] = useState<Certificate | null>(null);

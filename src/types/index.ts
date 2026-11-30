@@ -105,3 +105,17 @@ export interface SocialLink {
   href: string;
   icon: string;
 }
+
+export interface PortfolioData {
+  profile: Profile;
+  education: Education[];
+  experiences: Experience[];
+  skillCategories: SkillCategory[];
+  projects: Project[];
+  certificates: Certificate[];
+  achievements: Achievement[];
+  organizations: Organization[];
+  careerInterests: CareerInterest[];
+  navItems: NavItem[];
+  socialLinks: SocialLink[];
+}

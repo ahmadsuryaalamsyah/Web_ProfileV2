@@ -5,18 +5,21 @@ import { ClientLayout } from './client-layout';
 export const metadata: Metadata = {
   metadataBase: new URL('https://alamsyah-five.vercel.app'),
   title: {
-    default: 'Ahmad Surya Alam Syah | IT Staff & Web Developer',
+    default: 'Ahmad Surya Alam Syah | Quality Assurance & Front-End Web Developer',
     template: '%s | Ahmad Surya Alam Syah',
   },
   description:
-    'Interactive personal portfolio of Ahmad Surya Alam Syah. IT Staff & Web Developer, Front End Developer Intern at PT Xlsmart Telecom Sejahtera Tbk. Universitas Brawijaya graduate (Cum Laude, GPA 3.90). Experienced in Next.js, React, Laravel, Microsoft 365, Active Directory, and IT Infrastructure.',
+    'Interactive personal portfolio of Ahmad Surya Alam Syah. Quality Assurance & Front-End Web Developer Intern at PT XLSmart Telecom Sejahtera Tbk. Universitas Brawijaya graduate (Cum Laude, GPA 3.90). Experienced in Katalon, Playwright, Postman, Next.js, React, Laravel, and IT Infrastructure.',
   keywords: [
     'Ahmad Surya Alam Syah',
     'Alam Syah',
-    'IT Staff',
+    'Quality Assurance',
+    'Front-End Web Developer',
     'Web Developer',
-    'Front End Developer',
-    'PT Xlsmart Telecom Sejahtera Tbk',
+    'Katalon',
+    'Playwright',
+    'Postman',
+    'PT XLSmart Telecom Sejahtera Tbk',
     'Smartfren',
     'Universitas Brawijaya',
     'D3 Teknologi Informasi',
@@ -24,8 +27,6 @@ export const metadata: Metadata = {
     'React',
     'Laravel',
     'Tailwind CSS',
-    'Active Directory',
-    'Microsoft 365',
     'Portfolio',
   ],
   authors: [{ name: 'Ahmad Surya Alam Syah', url: 'https://alamsyah-five.vercel.app' }],
@@ -39,15 +40,15 @@ export const metadata: Metadata = {
     locale: 'id_ID',
     url: 'https://alamsyah-five.vercel.app',
     siteName: 'Ahmad Surya Alam Syah Portfolio',
-    title: 'Ahmad Surya Alam Syah | IT Staff & Web Developer',
+    title: 'Ahmad Surya Alam Syah | Quality Assurance & Front-End Web Developer',
     description:
-      'Interactive 3D developer portfolio of Ahmad Surya Alam Syah. Front End Developer Intern at PT Xlsmart Telecom Sejahtera Tbk & Universitas Brawijaya Cum Laude graduate (GPA 3.90).',
+      'Interactive 3D portfolio of Ahmad Surya Alam Syah. Quality Assurance & Front-End Developer Intern at PT XLSmart Telecom Sejahtera Tbk & Universitas Brawijaya Cum Laude graduate (GPA 3.90).',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Ahmad Surya Alam Syah | IT Staff & Web Developer',
+    title: 'Ahmad Surya Alam Syah | Quality Assurance & Front-End Web Developer',
     description:
-      'Interactive 3D developer portfolio of Ahmad Surya Alam Syah. Front End Developer Intern at PT Xlsmart Telecom Sejahtera Tbk & Universitas Brawijaya Cum Laude graduate.',
+      'Interactive 3D portfolio of Ahmad Surya Alam Syah. Quality Assurance & Front-End Developer Intern at PT XLSmart Telecom Sejahtera Tbk & Universitas Brawijaya Cum Laude graduate.',
     creator: '@alamsyah',
   },
   robots: {

@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { profile, socialLinks } from '@/data/profile';
+import { useProfileApi } from '@/hooks/useSectionData';
 import { ArrowUp, Mail, Linkedin, MessageCircle } from 'lucide-react';
 import Logo from '@/components/ui/Logo';
 
@@ -12,6 +12,9 @@ const socialIconMap: Record<string, React.ReactNode> = {
 };
 
 export default function Footer() {
+  const {
+    data: { socialLinks },
+  } = useProfileApi();
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };

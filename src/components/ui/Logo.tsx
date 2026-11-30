@@ -89,7 +89,7 @@ export default function Logo({
             Ahmad Surya
           </span>
           <span className="text-[10px] text-neutral-500 dark:text-neutral-400 font-semibold tracking-wide">
-            IT Staff &amp; Web Developer
+            QA &amp; Front-End Web Dev
           </span>
         </div>
       )}

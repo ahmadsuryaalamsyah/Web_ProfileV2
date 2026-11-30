@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { achievements } from '@/data/profile';
+import { useAchievementsApi } from '@/hooks/useSectionData';
 import { ExternalLink, Trophy, ShieldCheck, Gamepad2, Flag, FileCheck, GraduationCap } from 'lucide-react';
 import ScrollReveal from '@/components/effects/ScrollReveal';
 
@@ -14,6 +14,7 @@ const iconMap: Record<string, React.ReactNode> = {
 };
 
 export default function Achievements() {
+  const { data: achievements } = useAchievementsApi();
   return (
     <section
       id="achievements"

@@ -2,11 +2,12 @@
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { experiences } from '@/data/profile';
+import { useExperiencesApi } from '@/hooks/useSectionData';
 import { Calendar, CheckCircle2, ChevronRight, Building2 } from 'lucide-react';
 import ScrollReveal from '@/components/effects/ScrollReveal';
 
 export default function Experience() {
+  const { data: experiences } = useExperiencesApi();
   const [selectedId, setSelectedId] = useState<string>(experiences[0].id);
 
   const activeExp = experiences.find((e) => e.id === selectedId) || experiences[0];
@@ -27,7 +28,7 @@ export default function Experience() {
               Work Experience
             </h2>
             <p className="mt-2 text-sm sm:text-base text-neutral-600 dark:text-neutral-400">
-              5 professional internships across telecom front-end engineering, multinational enterprise IT, and web development.
+              5 professional internships across quality assurance &amp; front-end engineering, enterprise IT infrastructure, and full-stack web development.
             </p>
           </div>
         </ScrollReveal>
